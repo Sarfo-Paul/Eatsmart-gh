@@ -20,7 +20,7 @@ export const ConditionSelector: React.FC<ConditionSelectorProps> = ({
   onSelectCondition,
 }) => {
   return (
-    <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
+    <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
       <div className="max-w-xl mb-8">
         <h2 className="text-2xl font-bold text-slate-800 mb-2">Step 1: Select Health Profile</h2>
         <p className="text-slate-500">

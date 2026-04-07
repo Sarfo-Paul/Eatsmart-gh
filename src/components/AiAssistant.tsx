@@ -251,7 +251,7 @@ export const AiAssistant: React.FC = () => {
   ];
 
   return (
-    <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-8 flex flex-col h-[600px]">
+    <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 flex flex-col h-auto md:h-[600px]">
       <div className="border-b border-slate-100 pb-4 mb-4 flex justify-between items-center">
         <div>
           <h2 className="text-xl font-bold text-slate-800 flex items-center gap-2">
@@ -288,7 +288,7 @@ export const AiAssistant: React.FC = () => {
               </div>
             )}
 
-            <div className={`max-w-[75%] p-4 rounded-2xl text-sm leading-relaxed ${
+            <div className={`max-w-[80%] sm:max-w-[75%] p-4 rounded-2xl text-sm leading-relaxed ${
               msg.sender === 'user'
                 ? 'bg-slate-900 text-white rounded-tr-none'
                 : msg.type === 'assessment' 

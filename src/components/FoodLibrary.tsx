@@ -17,7 +17,7 @@ export const FoodLibrary: React.FC = () => {
   });
 
   return (
-    <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
+    <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
       <div className="mb-8">
         <h2 className="text-2xl font-bold text-slate-800 mb-2">🇬🇭 Ghanaian Food Directory</h2>
         <p className="text-slate-500">

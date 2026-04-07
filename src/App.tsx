@@ -20,21 +20,59 @@ export default function App() {
     }, 100);
   };
 
+  const navigateTo = (tab: 'recommender' | 'library' | 'ai' | 'calculator') => {
+    setCurrentTab(tab);
+    // scroll after DOM updates (works even if the tab was already selected)
+    setTimeout(() => {
+      const idMap: Record<string, string> = {
+        recommender: 'recommender-section',
+        library: 'library-section',
+        ai: 'ai-section',
+        calculator: 'calculator-section',
+      };
+      const el = document.getElementById(idMap[tab]);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        try {
+          (el as HTMLElement).focus({ preventScroll: true });
+        } catch (e) {
+          // ignore focus errors in older browsers
+        }
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }, 120);
+  };
+
   return (
     <div className="min-h-screen bg-slate-50 font-sans text-slate-900">
       {/* Top Banner */}
       <div className="bg-slate-900 text-white text-center py-2 text-xs font-semibold tracking-wide border-b border-slate-800 flex justify-center items-center gap-2">
-        <span>🇬🇭 Promoting Healthier Traditional Ghanaian Diets</span>
+        <span className="flex items-center gap-2 justify-center">
+          <span className="sr-only">Ghana flag</span>
+          <svg width="18" height="12" viewBox="0 0 9 6" className="inline-block" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+            <rect width="9" height="2" y="0" fill="#ce1126" />
+            <rect width="9" height="2" y="2" fill="#fcd116" />
+            <rect width="9" height="2" y="4" fill="#006b3f" />
+            <polygon points="4.5,2.6 4.9,3.6 5.9,3.6 5.1,4.1 5.5,5 4.5,4.5 3.5,5 3.9,4.1 3.1,3.6 4.1,3.6" fill="#000" />
+          </svg>
+          <span>Promoting Healthier Traditional Ghanaian Diets</span>
+        </span>
         <span className="hidden md:inline text-slate-400">•</span>
         <span className="hidden md:inline text-slate-400">Trusted by health-conscious families nationwide</span>
       </div>
 
       {/* Navbar */}
       <header className="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-slate-100 shadow-sm">
-        <div className="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex justify-between items-center">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-emerald-600 rounded-xl flex items-center justify-center text-white font-extrabold text-xl shadow-md shadow-emerald-600/10">
-              🇬🇭
+            <div className="w-10 h-10 rounded-md overflow-hidden shadow-md flex items-center justify-center bg-white">
+              <svg viewBox="0 0 900 600" className="w-full h-full" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden>
+                <rect width="900" height="200" y="0" fill="#ce1126" />
+                <rect width="900" height="200" y="200" fill="#fcd116" />
+                <rect width="900" height="200" y="400" fill="#006b3f" />
+                <polygon points="450,260 473,333 548,333 487,375 510,446 450,405 390,446 413,375 352,333 427,333" fill="#000" />
+              </svg>
             </div>
             <div>
               <span className="text-xl font-black text-slate-800 tracking-tight">EatSmart</span>
@@ -44,7 +82,7 @@ export default function App() {
 
           <nav className="hidden lg:flex items-center gap-2">
             <button
-              onClick={() => { setCurrentTab('recommender'); }}
+              onClick={() => navigateTo('recommender')}
               className={`px-4 py-2.5 rounded-xl text-sm font-bold transition-all flex items-center gap-2 ${
                 currentTab === 'recommender' ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/10' : 'text-slate-600 hover:bg-slate-100'
               }`}
@@ -54,7 +92,7 @@ export default function App() {
             </button>
 
             <button
-              onClick={() => setCurrentTab('library')}
+              onClick={() => navigateTo('library')}
               className={`px-4 py-2.5 rounded-xl text-sm font-bold transition-all flex items-center gap-2 ${
                 currentTab === 'library' ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/10' : 'text-slate-600 hover:bg-slate-100'
               }`}
@@ -64,7 +102,7 @@ export default function App() {
             </button>
 
             <button
-              onClick={() => setCurrentTab('ai')}
+              onClick={() => navigateTo('ai')}
               className={`px-4 py-2.5 rounded-xl text-sm font-bold transition-all flex items-center gap-2 ${
                 currentTab === 'ai' ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/10' : 'text-slate-600 hover:bg-slate-100'
               }`}
@@ -74,7 +112,7 @@ export default function App() {
             </button>
 
             <button
-              onClick={() => setCurrentTab('calculator')}
+              onClick={() => navigateTo('calculator')}
               className={`px-4 py-2.5 rounded-xl text-sm font-bold transition-all flex items-center gap-2 ${
                 currentTab === 'calculator' ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/10' : 'text-slate-600 hover:bg-slate-100'
               }`}
@@ -90,9 +128,9 @@ export default function App() {
         </div>
 
         {/* Mobile Navigation */}
-        <div className="lg:hidden flex border-t border-slate-100 bg-white justify-around py-3">
+          <div className="lg:hidden flex border-t border-slate-100 bg-white justify-around py-3">
           <button
-            onClick={() => setCurrentTab('recommender')}
+            onClick={() => navigateTo('recommender')}
             className={`flex flex-col items-center text-xs gap-1 font-bold ${
               currentTab === 'recommender' ? 'text-emerald-600' : 'text-slate-400'
             }`}
@@ -102,7 +140,7 @@ export default function App() {
           </button>
 
           <button
-            onClick={() => setCurrentTab('library')}
+            onClick={() => navigateTo('library')}
             className={`flex flex-col items-center text-xs gap-1 font-bold ${
               currentTab === 'library' ? 'text-emerald-600' : 'text-slate-400'
             }`}
@@ -112,7 +150,7 @@ export default function App() {
           </button>
 
           <button
-            onClick={() => setCurrentTab('ai')}
+            onClick={() => navigateTo('ai')}
             className={`flex flex-col items-center text-xs gap-1 font-bold ${
               currentTab === 'ai' ? 'text-emerald-600' : 'text-slate-400'
             }`}
@@ -122,7 +160,7 @@ export default function App() {
           </button>
 
           <button
-            onClick={() => setCurrentTab('calculator')}
+            onClick={() => navigateTo('calculator')}
             className={`flex flex-col items-center text-xs gap-1 font-bold ${
               currentTab === 'calculator' ? 'text-emerald-600' : 'text-slate-400'
             }`}
@@ -134,16 +172,16 @@ export default function App() {
       </header>
 
       {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-6 py-12">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
         <HomeHero
-          onExploreLibrary={() => setCurrentTab('library')}
-          onStartRecommender={() => setCurrentTab('recommender')}
-          onOpenAssistant={() => setCurrentTab('ai')}
+          onExploreLibrary={() => navigateTo('library')}
+          onStartRecommender={() => navigateTo('recommender')}
+          onOpenAssistant={() => navigateTo('ai')}
         />
 
         <div className="space-y-12">
           {currentTab === 'recommender' && (
-            <div className="space-y-12 animate-in fade-in duration-300">
+            <div id="recommender-section" tabIndex={-1} className="space-y-12 animate-in fade-in duration-300 scroll-mt-24">
               <ConditionSelector
                 selectedConditionId={selectedCondition?.id || null}
                 onSelectCondition={handleSelectCondition}
@@ -158,19 +196,19 @@ export default function App() {
           )}
 
           {currentTab === 'library' && (
-            <div className="animate-in fade-in duration-300">
+            <div id="library-section" tabIndex={-1} className="animate-in fade-in duration-300 scroll-mt-24">
               <FoodLibrary />
             </div>
           )}
 
           {currentTab === 'ai' && (
-            <div className="animate-in fade-in duration-300">
+            <div id="ai-section" tabIndex={-1} className="animate-in fade-in duration-300 scroll-mt-24">
               <AiAssistant />
             </div>
           )}
 
           {currentTab === 'calculator' && (
-            <div className="animate-in fade-in duration-300">
+            <div id="calculator-section" tabIndex={-1} className="animate-in fade-in duration-300 scroll-mt-24">
               <RiskCalculator />
             </div>
           )}
@@ -179,7 +217,7 @@ export default function App() {
 
       {/* Local Footnote */}
       <footer className="border-t border-slate-100 bg-white mt-24 py-12">
-        <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6 text-sm text-slate-500 font-light">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row justify-between items-center gap-6 text-sm text-slate-500 font-light">
           <div>
             <span className="font-bold text-slate-800">EatSmart Ghana</span> — Developed by Paul Sarfo © 2026
           </div>
